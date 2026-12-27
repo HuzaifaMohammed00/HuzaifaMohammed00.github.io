@@ -246,6 +246,7 @@
     /* Learning */
     .learning-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 18px; }
     .learning-card { padding: 25px; }
+    .learning-card .in-progress { color: #fcd34d; }
     .learning-card .meta { color: var(--secondary); font: 10px var(--mono); text-transform: uppercase; letter-spacing: .12em; }
     .learning-card h3 { font-size: 20px; margin: 10px 0 7px; }
     .learning-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
@@ -256,7 +257,51 @@
     .certifications-more[hidden] { display: none; }
     .certifications-toggle-wrap { display: flex; justify-content: center; margin-top: 28px; }
 
-
+    /* Academic Achievement */
+        .academic-achievement {
+          border-color: rgba(53, 208, 181, 0.38);
+          background:
+            linear-gradient(
+              135deg,
+              rgba(53, 208, 181, 0.09),
+              rgba(11, 16, 20, 0.15) 65%
+            );
+          position: relative;
+          overflow: hidden;
+        }
+        
+        .academic-achievement::before {
+          content: "★";
+          position: absolute;
+          top: 18px;
+          right: 22px;
+          color: var(--primary);
+          font-size: 23px;
+          opacity: 0.8;
+        }
+        
+        .academic-achievement h3 {
+          max-width: 90%;
+        }
+        
+        .achievement-authority {
+          display: inline-block;
+          margin-top: 16px;
+          color: var(--primary);
+          font: 10px var(--mono);
+          letter-spacing: 0.04em;
+        }
+        
+        html[dir="rtl"] .academic-achievement::before {
+          right: auto;
+          left: 22px;
+        }
+        
+        html[dir="rtl"] .achievement-authority {
+          font-family: var(--arabic);
+          letter-spacing: 0;
+        }
+    
     /* Terminal */
     .terminal-section { padding-top: 75px; }
     .terminal-shell { overflow: hidden; border: 1px solid rgba(53,208,181,.25); border-radius: 20px; background: rgba(7,7,17,.9); box-shadow: var(--shadow); }
@@ -386,8 +431,8 @@
   <header class="site-header" id="siteHeader">
     <div class="container nav-wrap">
       <a class="brand" href="#home" aria-label="Huzaifa Mohammed home">
-        <span class="brand-mark">HM.</span>
-        <span class="brand-name">huzaifa<span>.</span></span>
+        <span class="brand-mark">HM</span>
+        <span class="brand-name">huzaifa<span></span></span>
       </a>
 
       <nav class="nav-links" id="navLinks" aria-label="Main navigation">
@@ -575,6 +620,32 @@
         </div>
 
         <div class="learning-grid certification-grid">
+              <!-- ACADEMIC ACHIEVEMENT -->
+    <article class="card learning-card reveal academic-achievement">
+      <span class="meta"
+            data-en="ACADEMIC ACHIEVEMENT · 2026"
+            data-ar="إنجاز أكاديمي · 2026">
+        ACADEMIC ACHIEVEMENT · 2026
+      </span>
+    
+      <h3
+        data-en="Top Computer Science Score — Kassala State"
+        data-ar="أعلى درجة في مادة الحاسوب — ولاية كسلا">
+        Top Computer Science Score — Kassala State
+      </h3>
+    
+      <p
+        data-en="Recognized by the Ministry of Education, Kassala State, for achieving the highest score in Computer Science among all students who sat for the Sudanese Certificate Examination in the state in 2026."
+        data-ar="تكريم من وزارة التربية والتعليم بولاية كسلا، لتحقيق أعلى درجة في مادة الحاسوب على مستوى الولاية بين جميع الطلاب الذين أدوا امتحان الشهادة السودانية لعام 2026.">
+        Recognized by the Ministry of Education, Kassala State, for achieving the highest score in Computer Science among all students who sat for the Sudanese Certificate Examination in the state in 2026.
+      </p>
+    
+      <span class="achievement-authority"
+            data-en="Ministry of Education · Kassala State"
+            data-ar="وزارة التربية والتعليم · ولاية كسلا">
+        Ministry of Education · Kassala State
+      </span>
+          </article>
           <article class="card learning-card reveal">
             <span class="meta">COMPLETED · GOOGLE</span>
             <h3>Google Cybersecurity Professional Certificate</h3>
@@ -685,7 +756,7 @@ Type "help" to see available commands.</div>
 
   <footer>
     <div class="container footer-inner">
-      <span>© <span id="year"></span> HUZAIFA MOHAMMED · HUZOXO</span>
+      <span>© <span id="year"></span> HUZAIFA MOHAMMED · Huzoxo</span>
       <span data-en="Built with curiosity, code, and continuous learning." data-ar="بُني بالفضول والبرمجة والتعلّم المستمر.">Built with curiosity, code, and continuous learning.</span>
       <a href="#home">BACK TO TOP ↑</a>
     </div>
